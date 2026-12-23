@@ -1,0 +1,605 @@
+{
+  "sourced_cases": 89,
+  "cases_without_gold": [
+    "case_090",
+    "case_091",
+    "case_092",
+    "case_093",
+    "case_094",
+    "case_095",
+    "case_096",
+    "case_097",
+    "case_098",
+    "case_099",
+    "case_100",
+    "case_101",
+    "case_102",
+    "case_103",
+    "case_104",
+    "case_105",
+    "case_106",
+    "case_107",
+    "case_108",
+    "case_109",
+    "case_110",
+    "case_111",
+    "case_112",
+    "case_113",
+    "case_114",
+    "case_115",
+    "case_116",
+    "case_117",
+    "case_118",
+    "case_119",
+    "case_120",
+    "case_121",
+    "case_122",
+    "case_123",
+    "case_124"
+  ],
+  "groups": {
+    "all": {
+      "cases": 89,
+      "paths": {
+        "ranked": 72,
+        "direct_lookup": 14,
+        "no_retrieval": 3
+      },
+      "recall20": {
+        "n": 72,
+        "value": 0.9722
+      },
+      "recall7": {
+        "n": 72,
+        "value": 0.9653
+      },
+      "recall7_before_threshold": {
+        "n": 72,
+        "value": 0.9722
+      },
+      "mrr": {
+        "n": 72,
+        "value": 0.8981
+      },
+      "mrr_pool": {
+        "n": 72,
+        "value": 0.7525
+      },
+      "ndcg10": {
+        "n": 72,
+        "value": 0.903
+      },
+      "evidence_recall": {
+        "n": 89,
+        "value": 0.9382
+      },
+      "usable_recall": {
+        "n": 89,
+        "value": 0.927
+      },
+      "article_evidence_recall": {
+        "n": 89,
+        "value": 0.9438
+      }
+    },
+    "type:lookup": {
+      "cases": 15,
+      "paths": {
+        "ranked": 0,
+        "direct_lookup": 14,
+        "no_retrieval": 1
+      },
+      "recall20": {
+        "n": 0,
+        "value": null
+      },
+      "recall7": {
+        "n": 0,
+        "value": null
+      },
+      "recall7_before_threshold": {
+        "n": 0,
+        "value": null
+      },
+      "mrr": {
+        "n": 0,
+        "value": null
+      },
+      "mrr_pool": {
+        "n": 0,
+        "value": null
+      },
+      "ndcg10": {
+        "n": 0,
+        "value": null
+      },
+      "evidence_recall": {
+        "n": 15,
+        "value": 0.9333
+      },
+      "usable_recall": {
+        "n": 15,
+        "value": 0.8667
+      },
+      "article_evidence_recall": {
+        "n": 15,
+        "value": 0.9333
+      }
+    },
+    "difficulty:medium": {
+      "cases": 63,
+      "paths": {
+        "ranked": 46,
+        "direct_lookup": 14,
+        "no_retrieval": 3
+      },
+      "recall20": {
+        "n": 46,
+        "value": 0.9783
+      },
+      "recall7": {
+        "n": 46,
+        "value": 0.9783
+      },
+      "recall7_before_threshold": {
+        "n": 46,
+        "value": 0.9783
+      },
+      "mrr": {
+        "n": 46,
+        "value": 0.8768
+      },
+      "mrr_pool": {
+        "n": 46,
+        "value": 0.7435
+      },
+      "ndcg10": {
+        "n": 46,
+        "value": 0.9032
+      },
+      "evidence_recall": {
+        "n": 63,
+        "value": 0.9365
+      },
+      "usable_recall": {
+        "n": 63,
+        "value": 0.9206
+      },
+      "article_evidence_recall": {
+        "n": 63,
+        "value": 0.9365
+      }
+    },
+    "document:91/2015/QH13": {
+      "cases": 74,
+      "paths": {
+        "ranked": 63,
+        "direct_lookup": 8,
+        "no_retrieval": 3
+      },
+      "recall20": {
+        "n": 63,
+        "value": 0.9683
+      },
+      "recall7": {
+        "n": 63,
+        "value": 0.9603
+      },
+      "recall7_before_threshold": {
+        "n": 63,
+        "value": 0.9683
+      },
+      "mrr": {
+        "n": 63,
+        "value": 0.8995
+      },
+      "mrr_pool": {
+        "n": 63,
+        "value": 0.7506
+      },
+      "ndcg10": {
+        "n": 63,
+        "value": 0.9008
+      },
+      "evidence_recall": {
+        "n": 74,
+        "value": 0.9257
+      },
+      "usable_recall": {
+        "n": 74,
+        "value": 0.9257
+      },
+      "article_evidence_recall": {
+        "n": 74,
+        "value": 0.9324
+      }
+    },
+    "document:31/2024/QH15": {
+      "cases": 15,
+      "paths": {
+        "ranked": 9,
+        "direct_lookup": 6,
+        "no_retrieval": 0
+      },
+      "recall20": {
+        "n": 9,
+        "value": 1.0
+      },
+      "recall7": {
+        "n": 9,
+        "value": 1.0
+      },
+      "recall7_before_threshold": {
+        "n": 9,
+        "value": 1.0
+      },
+      "mrr": {
+        "n": 9,
+        "value": 0.8889
+      },
+      "mrr_pool": {
+        "n": 9,
+        "value": 0.7658
+      },
+      "ndcg10": {
+        "n": 9,
+        "value": 0.918
+      },
+      "evidence_recall": {
+        "n": 15,
+        "value": 1.0
+      },
+      "usable_recall": {
+        "n": 15,
+        "value": 0.9333
+      },
+      "article_evidence_recall": {
+        "n": 15,
+        "value": 1.0
+      }
+    },
+    "type:everyday": {
+      "cases": 22,
+      "paths": {
+        "ranked": 22,
+        "direct_lookup": 0,
+        "no_retrieval": 0
+      },
+      "recall20": {
+        "n": 22,
+        "value": 1.0
+      },
+      "recall7": {
+        "n": 22,
+        "value": 1.0
+      },
+      "recall7_before_threshold": {
+        "n": 22,
+        "value": 1.0
+      },
+      "mrr": {
+        "n": 22,
+        "value": 0.8788
+      },
+      "mrr_pool": {
+        "n": 22,
+        "value": 0.7121
+      },
+      "ndcg10": {
+        "n": 22,
+        "value": 0.9102
+      },
+      "evidence_recall": {
+        "n": 22,
+        "value": 1.0
+      },
+      "usable_recall": {
+        "n": 22,
+        "value": 1.0
+      },
+      "article_evidence_recall": {
+        "n": 22,
+        "value": 1.0
+      }
+    },
+    "type:single": {
+      "cases": 16,
+      "paths": {
+        "ranked": 16,
+        "direct_lookup": 0,
+        "no_retrieval": 0
+      },
+      "recall20": {
+        "n": 16,
+        "value": 0.9375
+      },
+      "recall7": {
+        "n": 16,
+        "value": 0.9375
+      },
+      "recall7_before_threshold": {
+        "n": 16,
+        "value": 0.9375
+      },
+      "mrr": {
+        "n": 16,
+        "value": 0.875
+      },
+      "mrr_pool": {
+        "n": 16,
+        "value": 0.8007
+      },
+      "ndcg10": {
+        "n": 16,
+        "value": 0.8914
+      },
+      "evidence_recall": {
+        "n": 16,
+        "value": 0.9375
+      },
+      "usable_recall": {
+        "n": 16,
+        "value": 0.9375
+      },
+      "article_evidence_recall": {
+        "n": 16,
+        "value": 0.9375
+      }
+    },
+    "type:multi": {
+      "cases": 16,
+      "paths": {
+        "ranked": 16,
+        "direct_lookup": 0,
+        "no_retrieval": 0
+      },
+      "recall20": {
+        "n": 16,
+        "value": 0.9375
+      },
+      "recall7": {
+        "n": 16,
+        "value": 0.9062
+      },
+      "recall7_before_threshold": {
+        "n": 16,
+        "value": 0.9375
+      },
+      "mrr": {
+        "n": 16,
+        "value": 0.9271
+      },
+      "mrr_pool": {
+        "n": 16,
+        "value": 0.7552
+      },
+      "ndcg10": {
+        "n": 16,
+        "value": 0.8647
+      },
+      "evidence_recall": {
+        "n": 16,
+        "value": 0.9062
+      },
+      "usable_recall": {
+        "n": 16,
+        "value": 0.9062
+      },
+      "article_evidence_recall": {
+        "n": 16,
+        "value": 0.9375
+      }
+    },
+    "difficulty:hard": {
+      "cases": 26,
+      "paths": {
+        "ranked": 26,
+        "direct_lookup": 0,
+        "no_retrieval": 0
+      },
+      "recall20": {
+        "n": 26,
+        "value": 0.9615
+      },
+      "recall7": {
+        "n": 26,
+        "value": 0.9423
+      },
+      "recall7_before_threshold": {
+        "n": 26,
+        "value": 0.9615
+      },
+      "mrr": {
+        "n": 26,
+        "value": 0.9359
+      },
+      "mrr_pool": {
+        "n": 26,
+        "value": 0.7683
+      },
+      "ndcg10": {
+        "n": 26,
+        "value": 0.9026
+      },
+      "evidence_recall": {
+        "n": 26,
+        "value": 0.9423
+      },
+      "usable_recall": {
+        "n": 26,
+        "value": 0.9423
+      },
+      "article_evidence_recall": {
+        "n": 26,
+        "value": 0.9615
+      }
+    },
+    "type:missing": {
+      "cases": 10,
+      "paths": {
+        "ranked": 8,
+        "direct_lookup": 0,
+        "no_retrieval": 2
+      },
+      "recall20": {
+        "n": 8,
+        "value": 1.0
+      },
+      "recall7": {
+        "n": 8,
+        "value": 1.0
+      },
+      "recall7_before_threshold": {
+        "n": 8,
+        "value": 1.0
+      },
+      "mrr": {
+        "n": 8,
+        "value": 0.875
+      },
+      "mrr_pool": {
+        "n": 8,
+        "value": 0.7157
+      },
+      "ndcg10": {
+        "n": 8,
+        "value": 0.9077
+      },
+      "evidence_recall": {
+        "n": 10,
+        "value": 0.8
+      },
+      "usable_recall": {
+        "n": 10,
+        "value": 0.8
+      },
+      "article_evidence_recall": {
+        "n": 10,
+        "value": 0.8
+      }
+    },
+    "type:exception": {
+      "cases": 10,
+      "paths": {
+        "ranked": 10,
+        "direct_lookup": 0,
+        "no_retrieval": 0
+      },
+      "recall20": {
+        "n": 10,
+        "value": 1.0
+      },
+      "recall7": {
+        "n": 10,
+        "value": 1.0
+      },
+      "recall7_before_threshold": {
+        "n": 10,
+        "value": 1.0
+      },
+      "mrr": {
+        "n": 10,
+        "value": 0.95
+      },
+      "mrr_pool": {
+        "n": 10,
+        "value": 0.7893
+      },
+      "ndcg10": {
+        "n": 10,
+        "value": 0.9631
+      },
+      "evidence_recall": {
+        "n": 10,
+        "value": 1.0
+      },
+      "usable_recall": {
+        "n": 10,
+        "value": 1.0
+      },
+      "article_evidence_recall": {
+        "n": 10,
+        "value": 1.0
+      }
+    }
+  },
+  "answerable": {
+    "cases": 79,
+    "evidence_recall": {
+      "n": 79,
+      "value": 0.9557
+    }
+  },
+  "excluded_from_ranking": {
+    "direct_lookup": [
+      "case_002",
+      "case_003",
+      "case_004",
+      "case_005",
+      "case_006",
+      "case_007",
+      "case_008",
+      "case_009",
+      "case_010",
+      "case_011",
+      "case_012",
+      "case_013",
+      "case_014",
+      "case_015"
+    ],
+    "no_retrieval": [
+      "case_001",
+      "case_074",
+      "case_075"
+    ]
+  },
+  "missed_evidence": {
+    "case_001": [
+      "91/2015/QH13:82:1"
+    ],
+    "case_041": [
+      "91/2015/QH13:160:2"
+    ],
+    "case_057": [
+      "91/2015/QH13:279:1",
+      "91/2015/QH13:280:1"
+    ],
+    "case_067": [
+      "91/2015/QH13:317:1"
+    ],
+    "case_074": [
+      "91/2015/QH13:219:1"
+    ],
+    "case_075": [
+      "91/2015/QH13:277:1",
+      "91/2015/QH13:277:2"
+    ]
+  },
+  "targets": {
+    "recall20": {
+      "target": 0.95,
+      "value": 0.9722,
+      "met": true
+    },
+    "recall7": {
+      "target": 0.9,
+      "value": 0.9653,
+      "met": true
+    },
+    "mrr": {
+      "target": 0.8,
+      "value": 0.8981,
+      "met": true
+    },
+    "ndcg10": {
+      "target": 0.85,
+      "value": 0.903,
+      "met": true
+    },
+    "evidence_recall": {
+      "target": 0.9,
+      "value": 0.9382,
+      "met": true
+    }
+  }
+}

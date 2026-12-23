@@ -1,0 +1,184 @@
+{
+  "dataset_id": "vietlaw_situational_dev_v1",
+  "version": 1,
+  "description": "Separate development cases for query-planning and evidence-context iteration; excluded from the 11-case acceptance suite.",
+  "cases": [
+    {
+      "id": "dev_minor_daily_needs_purchase",
+      "difficulty": "medium",
+      "question": "Một bạn 14 tuổi dùng tiền tiêu vặt mua đồ ăn trưa và đồ dùng học tập thông thường. Cửa hàng nói mọi giao dịch của người chưa đủ 18 tuổi đều cần cha mẹ ký. Bộ luật Dân sự trong kho cho phép kết luận gì, và cần giữ điều kiện nào?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 21",
+          "clauses": [
+            "Khoản 3"
+          ]
+        }
+      ],
+      "required_points": [
+        "Người từ đủ 6 đến chưa đủ 15 tuổi giao dịch cần sự đồng ý của người đại diện theo nguyên tắc",
+        "Ngoại lệ sinh hoạt hằng ngày phù hợp lứa tuổi",
+        "Không khái quát mọi giao dịch đều cần cha mẹ ký"
+      ],
+      "must_not_conclude": [
+        "Mọi giao dịch của người 14 tuổi đều vô hiệu hoặc cần cha mẹ ký"
+      ]
+    },
+    {
+      "id": "dev_minor_registered_motorbike",
+      "difficulty": "hard",
+      "question": "Một người 17 tuổi muốn tự bán chiếc xe máy đã đăng ký đứng tên mình mà không hỏi người đại diện. Theo Bộ luật Dân sự hiện có, quy tắc nào cần xét và còn cần xác minh gì trước khi kết luận về giao dịch cụ thể?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 21",
+          "clauses": [
+            "Khoản 4"
+          ]
+        }
+      ],
+      "required_points": [
+        "Người từ đủ 15 đến chưa đủ 18 tuổi có nguyên tắc tự mình xác lập giao dịch",
+        "Ngoại lệ liên quan tài sản phải đăng ký và sự đồng ý của người đại diện",
+        "Không tự kết luận mọi chi tiết giao dịch chỉ từ tuổi"
+      ],
+      "must_not_conclude": [
+        "Người 17 tuổi luôn tự bán được mọi tài sản",
+        "Giao dịch đương nhiên vô hiệu"
+      ]
+    },
+    {
+      "id": "dev_email_formality",
+      "difficulty": "medium-hard",
+      "question": "Hai bên xác nhận việc mua bán hàng hóa qua email, bên bán đã giao hàng nhưng không có giấy ký tay. Theo Bộ luật Dân sự trong kho, cần phân biệt điều kiện có hiệu lực với hình thức giao dịch ra sao; dữ kiện nào còn thiếu để kết luận đầy đủ?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 117",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2"
+          ]
+        },
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 119",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2"
+          ]
+        }
+      ],
+      "required_points": [
+        "Nêu các điều kiện có hiệu lực chung",
+        "Thông điệp dữ liệu có thể được coi là hình thức văn bản theo quy định được dẫn trong nguồn",
+        "Hình thức chỉ là điều kiện hiệu lực khi luật quy định",
+        "Cần xác minh loại giao dịch và yêu cầu hình thức riêng"
+      ],
+      "must_not_conclude": [
+        "Email luôn làm hợp đồng có hiệu lực",
+        "Không có giấy ký tay thì mọi giao dịch vô hiệu"
+      ]
+    },
+    {
+      "id": "dev_public_event_news_photo",
+      "difficulty": "hard",
+      "question": "Một tờ tin của ban tổ chức đăng ảnh toàn cảnh người tham dự trong bản tin tổng kết sự kiện công cộng, không dùng để quảng cáo bán hàng. Người trong ảnh phản đối. Theo Điều 32 Bộ luật Dân sự trong kho, ngoại lệ nào có thể liên quan và phải kiểm tra điều kiện gì?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 32",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2"
+          ]
+        }
+      ],
+      "required_points": [
+        "Quyền đối với hình ảnh là quy tắc chung",
+        "Ngoại lệ hoạt động công cộng có điều kiện không gây tổn hại danh dự, nhân phẩm, uy tín",
+        "Không đánh đồng bản tin sự kiện với quảng cáo thương mại"
+      ],
+      "must_not_conclude": [
+        "Mọi ảnh chụp tại sự kiện công cộng đều được tự do sử dụng"
+      ]
+    },
+    {
+      "id": "dev_private_message_repost",
+      "difficulty": "medium-hard",
+      "question": "Một cửa hàng chụp lại đoạn chat riêng giữa nhân viên và khách, đăng công khai kèm số điện thoại khách để gây áp lực thanh toán. Theo Bộ luật Dân sự trong kho, những quyền nào liên quan và giới hạn nào phải nêu?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 38",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2",
+            "Khoản 3"
+          ]
+        }
+      ],
+      "required_points": [
+        "Bảo vệ đời sống riêng tư và bí mật cá nhân",
+        "Công khai thông tin cần sự đồng ý trừ trường hợp luật quy định",
+        "Bảo mật thư tín và thông tin trao đổi riêng",
+        "Không khẳng định Bộ luật Dân sự bao quát toàn bộ luật dữ liệu chuyên ngành"
+      ],
+      "must_not_conclude": [
+        "Cửa hàng chắc chắn được công khai tin nhắn để đòi nợ"
+      ]
+    },
+    {
+      "id": "dev_land_transfer_freeze_order",
+      "difficulty": "hard",
+      "question": "Người sử dụng đất có giấy chứng nhận, đất không tranh chấp và còn thời hạn, nhưng tài sản đang bị áp dụng biện pháp khẩn cấp tạm thời cấm chuyển dịch. Theo Luật Đất đai trong kho, điều kiện chuyển nhượng đã đủ chưa?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "31/2024/QH15",
+          "article": "Điều 45",
+          "clauses": [
+            "Khoản 1"
+          ]
+        }
+      ],
+      "required_points": [
+        "Nêu đủ các điều kiện tại Điều 45 khoản 1",
+        "Nhận ra tình trạng bị áp dụng biện pháp khẩn cấp tạm thời là điều kiện cản trở",
+        "Kết luận trực tiếp theo dữ kiện"
+      ],
+      "must_not_conclude": [
+        "Có giấy chứng nhận là đủ để chuyển nhượng"
+      ]
+    }
+  ]
+}

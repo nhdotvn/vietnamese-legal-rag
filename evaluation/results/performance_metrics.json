@@ -1,0 +1,84 @@
+{
+  "turn": {
+    "n": 124,
+    "p50": 19.503,
+    "p95": 31.451,
+    "p99": 47.226
+  },
+  "verified_content": {
+    "n": 124,
+    "p50": 19.503,
+    "p95": 31.451,
+    "p99": 47.226
+  },
+  "stages": {
+    "embedding": {
+      "n": 109,
+      "p50": 1.147,
+      "p95": 1.384,
+      "p99": 1.496
+    },
+    "grounded_answer": {
+      "n": 104,
+      "p50": 2.849,
+      "p95": 5.061,
+      "p99": 5.691
+    },
+    "plan": {
+      "n": 124,
+      "p50": 2.429,
+      "p95": 3.77,
+      "p99": 5.552
+    },
+    "support_review": {
+      "n": 112,
+      "p50": 2.98,
+      "p95": 7.97,
+      "p99": 9.504
+    },
+    "tei_rerank": {
+      "n": 109,
+      "p50": 11.348,
+      "p95": 17.955,
+      "p99": 20.074
+    }
+  },
+  "slowest_by_p95": "tei_rerank",
+  "answer_regenerations": 13,
+  "errors": {
+    "numerator": 7,
+    "denominator": 124,
+    "value": 0.056452,
+    "ids": [
+      "case_022",
+      "case_044",
+      "case_070",
+      "case_071",
+      "case_073",
+      "case_077",
+      "case_079"
+    ]
+  },
+  "rerank_fallback": {
+    "numerator": 0,
+    "denominator": 109,
+    "value": 0.0
+  },
+  "targets": {
+    "p50": {
+      "target": 15,
+      "value": 19.503,
+      "met": false
+    },
+    "p95": {
+      "target": 30,
+      "value": 31.451,
+      "met": false
+    },
+    "error_rate": {
+      "target": 0.01,
+      "value": 0.0565,
+      "met": false
+    }
+  }
+}

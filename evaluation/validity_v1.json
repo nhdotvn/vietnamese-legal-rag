@@ -1,0 +1,48 @@
+[
+  {
+    "id": "before",
+    "number": "01/TEST",
+    "date": "2023-12-31",
+    "status": "insufficient_evidence"
+  },
+  {
+    "id": "start",
+    "number": "01/TEST",
+    "date": "2024-01-01",
+    "status": "answered",
+    "uncertain": false
+  },
+  {
+    "id": "amendment",
+    "number": "01/TEST",
+    "date": "2024-06-01",
+    "status": "answered",
+    "uncertain": false,
+    "amended_by": [
+      "02/TEST"
+    ]
+  },
+  {
+    "id": "last",
+    "number": "01/TEST",
+    "date": "2024-12-31",
+    "status": "answered",
+    "uncertain": false,
+    "amended_by": [
+      "02/TEST"
+    ]
+  },
+  {
+    "id": "expired",
+    "number": "01/TEST",
+    "date": "2025-01-01",
+    "status": "insufficient_evidence"
+  },
+  {
+    "id": "unknown",
+    "number": "03/TEST",
+    "date": "2024-06-01",
+    "status": "answered",
+    "uncertain": true
+  }
+]

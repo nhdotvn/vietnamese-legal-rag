@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:17.11
+    environment:
+      POSTGRES_DB: vietlaw_test
+      POSTGRES_USER: vietlaw_test
+      POSTGRES_PASSWORD: integration-only
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vietlaw_test -d vietlaw_test"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  qdrant:
+    image: qdrant/qdrant:v1.19.2
+    ports:
+      - "127.0.0.1:16333:6333"
+
+  api:
+    profiles: [smoke]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      AUTH_MODE: disabled
+      STORAGE_BACKEND: local
+      DATABASE_URL: postgresql+psycopg://vietlaw_test:integration-only@postgres:5432/vietlaw_test
+      QDRANT_URL: http://qdrant:6333
+      INGESTION_UPLOAD_DIR: /uploads
+      LOG_LEVEL: WARNING
+    volumes:
+      - source_uploads:/uploads
+    ports:
+      - "127.0.0.1:18000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+
+  frontend:
+    profiles: [smoke]
+    build:
+      context: ./frontend
+    environment:
+      API_UPSTREAM: api:8000
+      API_SCHEME: http
+      PORT: '80'
+    ports:
+      - "127.0.0.1:15173:80"
+    depends_on:
+      - api
+
+volumes:
+  source_uploads:

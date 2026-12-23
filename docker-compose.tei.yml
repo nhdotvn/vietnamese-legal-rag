@@ -1,0 +1,24 @@
+services:
+  tei:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9
+    command:
+      - --model-id
+      - ${TEI_MODEL_ID:-BAAI/bge-reranker-v2-m3}
+      - --revision
+      - 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+      - --max-batch-tokens
+      - "512"
+      - --max-batch-requests
+      - "1"
+    mem_limit: 6656m
+    memswap_limit: 6656m
+    environment:
+      TOKENIZATION_WORKERS: "1"
+      OMP_NUM_THREADS: "2"
+      RAYON_NUM_THREADS: "2"
+    volumes:
+      - ${TEI_CACHE:-tei_cache}:/data
+    ports:
+      - "127.0.0.1:18080:80"
+volumes:
+  tei_cache:

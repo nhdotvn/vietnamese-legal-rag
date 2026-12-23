@@ -1,0 +1,80 @@
+name: VietLaw CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql+psycopg://vietlaw_test:integration-only@127.0.0.1:15432/vietlaw_test
+      TEST_DATABASE_URL: postgresql+psycopg://vietlaw_test:integration-only@127.0.0.1:15432/vietlaw_test
+      TEST_QDRANT_URL: http://127.0.0.1:16333
+      QDRANT_URL: http://127.0.0.1:16333
+      AUTH_MODE: disabled
+      LOG_LEVEL: CRITICAL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - run: python -m pip install --require-hashes -r backend/requirements.lock
+      - run: python -m pip install 'ruff>=0.12,<1'
+      - run: python -m ruff check backend/app backend/tests infra
+      - run: docker compose -f docker-compose.test.yml -p vietlaw-check up -d --wait
+      - run: python -m alembic upgrade head
+        working-directory: backend
+      - run: python -m unittest discover -s tests -v
+        working-directory: backend
+      - name: Migration model parity
+        run: python -m alembic check
+        working-directory: backend
+      - name: Verify backup and restore
+        run: python -m scripts.verify_recovery
+        working-directory: backend
+      - name: Evaluation dataset contract
+        run: python -m scripts.evaluate_situations --validate-only
+        working-directory: backend
+      - name: Build backend image
+        run: docker build -f backend/Dockerfile -t vietlaw-backend:ci .
+      - name: Validate locked backend runtime in container
+        run: |
+          docker run --rm --network vietlaw-check_default \
+            -e DATABASE_URL=postgresql+psycopg://vietlaw_test:integration-only@postgres:5432/vietlaw_test \
+            -e TEST_DATABASE_URL=postgresql+psycopg://vietlaw_test:integration-only@postgres:5432/vietlaw_test \
+            -e QDRANT_URL=http://qdrant:6333 -e TEST_QDRANT_URL=http://qdrant:6333 \
+            -e AUTH_MODE=disabled -e STORAGE_BACKEND=local -e LOG_LEVEL=CRITICAL \
+            vietlaw-backend:ci python -m unittest discover -s tests -v
+      - if: always()
+        run: docker compose -f docker-compose.test.yml -p vietlaw-check down -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure-traces
+          path: frontend/test-results/
+          retention-days: 3

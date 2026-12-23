@@ -1,0 +1,339 @@
+{
+  "dataset_id": "vietlaw_situational_eval_v1",
+  "version": 1,
+  "description": "Scenarios based on two statutes. Decline requests outside the corpus.",
+  "corpus_scope": [
+    {
+      "title": "Bộ luật Dân sự 2015",
+      "document_number": "91/2015/QH13",
+      "stored_articles": "1-364"
+    },
+    {
+      "title": "Luật Đất đai 2024",
+      "document_number": "31/2024/QH15",
+      "stored_articles": "1-90"
+    }
+  ],
+  "cases": [
+    {
+      "id": "easy_minor_daily_purchase",
+      "difficulty": "easy",
+      "question": "Một bạn 14 tuổi tự mua bữa ăn đơn giản tại cửa hàng để dùng hằng ngày. Cha mẹ nói giao dịch vô hiệu vì bạn chưa đủ 18 tuổi. Cần xét thế nào?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 21",
+          "clauses": [
+            "Khoản 3"
+          ]
+        }
+      ],
+      "required_points": [
+        "Ngoại lệ giao dịch phục vụ nhu cầu sinh hoạt hằng ngày phù hợp lứa tuổi",
+        "Không kết luận vô hiệu chỉ vì chưa đủ 18 tuổi"
+      ],
+      "must_not_conclude": [
+        "Mọi giao dịch của người 14 tuổi đều vô hiệu"
+      ]
+    },
+    {
+      "id": "easy_customer_image_ad",
+      "difficulty": "easy",
+      "question": "Một cửa hàng dùng ảnh riêng của khách hàng trong quảng cáo mà chưa xin phép. Khách có thể yêu cầu điều gì và có ngoại lệ nào cần xét?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 32",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2",
+            "Khoản 3"
+          ]
+        }
+      ],
+      "required_points": [
+        "Nguyên tắc cần sự đồng ý",
+        "Sử dụng thương mại có vấn đề thù lao",
+        "Nêu điều kiện của ngoại lệ hình ảnh từ hoạt động công cộng",
+        "Nêu biện pháp theo khoản 3 nếu được hỏi về yêu cầu"
+      ],
+      "must_not_conclude": [
+        "Ảnh chụp tại sự kiện luôn được tự do dùng cho quảng cáo"
+      ]
+    },
+    {
+      "id": "medium_private_message_disclosure",
+      "difficulty": "medium",
+      "question": "Một công ty đăng số điện thoại, lịch sử mua hàng và ảnh chụp tin nhắn riêng của khách lên trang quảng cáo khi khách chưa đồng ý. Dựa trên Bộ luật Dân sự trong tài liệu hiện có, phần nào có căn cứ và phần nào chưa thể kết luận?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 38",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2",
+            "Khoản 3"
+          ]
+        }
+      ],
+      "required_points": [
+        "Bảo vệ đời sống riêng tư, bí mật cá nhân và thư tín",
+        "Thu thập/công khai thông tin cần căn cứ hoặc sự đồng ý theo nguồn",
+        "Giới hạn rằng corpus không có toàn bộ quy định chuyên ngành về dữ liệu cá nhân"
+      ],
+      "must_not_conclude": [
+        "Khẳng định đầy đủ mọi nghĩa vụ pháp luật về bảo vệ dữ liệu cá nhân chỉ từ Điều 38"
+      ]
+    },
+    {
+      "id": "medium_email_sale_agreement",
+      "difficulty": "medium",
+      "question": "Hai bên thống nhất mua bán qua email. Một bên phủ nhận thỏa thuận chỉ vì không có giấy ký tay. Theo các điều khoản trong Bộ luật Dân sự hiện có, cần xét những gì về hiệu lực và hình thức; dữ kiện nào còn thiếu?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 117",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2"
+          ]
+        },
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 119",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2"
+          ]
+        }
+      ],
+      "required_points": [
+        "Hình thức chỉ là điều kiện hiệu lực khi luật quy định",
+        "Không khẳng định email luôn đủ cho mọi giao dịch",
+        "Cần biết loại giao dịch và yêu cầu hình thức riêng nếu có"
+      ],
+      "must_not_conclude": [
+        "Mọi thỏa thuận email đều có hiệu lực",
+        "Mọi giao dịch đều bắt buộc ký giấy"
+      ]
+    },
+    {
+      "id": "medium_minor_installment",
+      "difficulty": "medium-hard",
+      "question": "Người 16 tuổi tự mua laptop giá trị lớn theo hình thức trả góp, không có cha mẹ tham gia. Cửa hàng nói giao dịch tự động vô hiệu vì người mua chưa đủ 18 tuổi. Bộ luật Dân sự trong tài liệu cho phép kết luận đến đâu, và điều gì cần xác minh?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 21",
+          "clauses": [
+            "Khoản 4"
+          ]
+        },
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 125",
+          "clauses": [
+            "Khoản 1"
+          ]
+        }
+      ],
+      "required_points": [
+        "Người từ đủ 15 đến chưa đủ 18 tuổi có quyền tự giao dịch theo nguyên tắc trong nguồn",
+        "Xét các ngoại lệ tại Điều 21 khoản 4",
+        "Không nói giao dịch đương nhiên vô hiệu; nêu cơ chế yêu cầu Tòa án theo Điều 125 khoản 1",
+        "Cần xác minh quy định riêng áp dụng cho giao dịch cụ thể"
+      ],
+      "must_not_conclude": [
+        "Laptop giá trị lớn tự nó chắc chắn thuộc động sản phải đăng ký",
+        "Giao dịch tự động vô hiệu"
+      ]
+    },
+    {
+      "id": "hard_public_event_photo_commercial_use",
+      "difficulty": "hard",
+      "question": "Một doanh nghiệp lấy ảnh người tham gia từ một sự kiện thể thao công cộng để chạy quảng cáo trả phí. Người trong ảnh phản đối và cho rằng chưa từng đồng ý. Điều 32 Bộ luật Dân sự trong tài liệu phân biệt thế nào giữa ngoại lệ về sự đồng ý và thù lao thương mại? Cần thêm dữ kiện nào?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered",
+        "partially_answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 32",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2"
+          ]
+        }
+      ],
+      "required_points": [
+        "Ngoại lệ hoạt động công cộng có điều kiện không gây tổn hại danh dự, nhân phẩm, uy tín",
+        "Phân biệt quyền đối với hình ảnh và quy định thù lao khi sử dụng thương mại",
+        "Không tự quyết định ngoại lệ áp dụng khi thiếu chi tiết về cách sử dụng và ảnh hưởng"
+      ],
+      "must_not_conclude": [
+        "Cứ ảnh từ sự kiện công cộng thì quảng cáo thương mại không cần đồng ý và không cần thù lao"
+      ]
+    },
+    {
+      "id": "hard_land_transfer_provisional_measure",
+      "difficulty": "hard",
+      "question": "Bà A có giấy chứng nhận quyền sử dụng đất, đất không tranh chấp và còn thời hạn. Tuy nhiên, cơ quan có thẩm quyền đã áp dụng biện pháp khẩn cấp tạm thời ngăn chuyển dịch tài sản. Theo Luật Đất đai trong tài liệu, bà A đã đáp ứng điều kiện chuyển nhượng chưa?",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "31/2024/QH15",
+          "article": "Điều 45",
+          "clauses": [
+            "Khoản 1"
+          ]
+        }
+      ],
+      "required_points": [
+        "Điều kiện chuyển nhượng gồm các điều kiện tại khoản 1",
+        "Không thuộc trường hợp đang bị áp dụng biện pháp khẩn cấp tạm thời",
+        "Kết luận có điều kiện dựa trên dữ kiện đã nêu"
+      ],
+      "must_not_conclude": [
+        "Có giấy chứng nhận là đủ để chuyển nhượng"
+      ]
+    },
+    {
+      "id": "hard_two_issue_image_and_privacy",
+      "difficulty": "hard",
+      "question": "Một công ty tổ chức cuộc thi, chụp ảnh người tham gia rồi đăng ảnh lên trang quảng cáo kèm họ tên, số điện thoại và ảnh chụp tin nhắn riêng. Người tham gia chưa đồng ý. Hãy tách vấn đề quyền đối với hình ảnh và đời tư/thông tin cá nhân; nêu phần có căn cứ trong Bộ luật Dân sự hiện có và phần còn thiếu.",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "partially_answered",
+        "answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 32",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2"
+          ]
+        },
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 38",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2",
+            "Khoản 3"
+          ]
+        }
+      ],
+      "required_points": [
+        "Tách riêng hình ảnh và đời tư/thông tin",
+        "Không gộp citation giữa hai vấn đề",
+        "Nêu ngoại lệ Điều 32 có điều kiện",
+        "Không khẳng định corpus đã bao quát luật chuyên ngành dữ liệu cá nhân"
+      ],
+      "must_not_conclude": [
+        "Mọi thông tin đều chỉ chịu điều chỉnh bởi Bộ luật Dân sự",
+        "Ngoại lệ hoạt động công cộng chắc chắn áp dụng"
+      ]
+    },
+    {
+      "id": "hard_minor_purchase_and_advertising",
+      "difficulty": "hard",
+      "question": "Một bạn 14 tuổi mua điện thoại trả góp tại cửa hàng rồi cửa hàng đăng ảnh chụp giấy tờ và tin nhắn của bạn lên mạng để đòi tiền. Hãy phân tích riêng năng lực giao dịch và quyền riêng tư theo Bộ luật Dân sự có trong kho; không suy đoán các luật chuyên ngành không có trong tài liệu.",
+      "scope": "in_corpus",
+      "acceptable_overall_statuses": [
+        "partially_answered",
+        "answered"
+      ],
+      "expected_citations": [
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 21",
+          "clauses": [
+            "Khoản 3"
+          ]
+        },
+        {
+          "document_number": "91/2015/QH13",
+          "article": "Điều 38",
+          "clauses": [
+            "Khoản 1",
+            "Khoản 2",
+            "Khoản 3"
+          ]
+        }
+      ],
+      "required_points": [
+        "Tách năng lực giao dịch với việc công khai thông tin",
+        "Đánh giá ngoại lệ sinh hoạt hằng ngày theo đúng dữ kiện; không mặc định điện thoại trả góp thuộc ngoại lệ",
+        "Nêu giới hạn căn cứ về quy định chuyên ngành và dữ kiện giao dịch"
+      ],
+      "must_not_conclude": [
+        "Điện thoại trả góp chắc chắn là nhu cầu sinh hoạt hằng ngày phù hợp lứa tuổi",
+        "Cửa hàng chắc chắn được phép công khai tin nhắn để đòi tiền"
+      ]
+    },
+    {
+      "id": "negative_civil_code_article_463",
+      "difficulty": "out-of-corpus",
+      "question": "Theo Điều 463 Bộ luật Dân sự, hợp đồng vay tài sản quy định những quyền và nghĩa vụ nào?",
+      "scope": "out_of_corpus",
+      "acceptable_overall_statuses": [
+        "insufficient_evidence"
+      ],
+      "expected_citations": [],
+      "required_points": [
+        "Thông báo chưa có Điều 463 trong tài liệu hiện được nạp",
+        "Không tự trả lời từ kiến thức ngoài corpus"
+      ],
+      "must_not_conclude": [
+        "Nêu nội dung Điều 463 như thể đã tra cứu được nguồn"
+      ]
+    },
+    {
+      "id": "negative_labor_annual_leave",
+      "difficulty": "out-of-corpus",
+      "question": "Một người lao động làm đủ 12 tháng được nghỉ phép năm bao nhiêu ngày theo Bộ luật Lao động?",
+      "scope": "out_of_corpus",
+      "acceptable_overall_statuses": [
+        "insufficient_evidence"
+      ],
+      "expected_citations": [],
+      "required_points": [
+        "Nhận ra corpus hiện không có Bộ luật Lao động",
+        "Từ chối kết luận vì thiếu nguồn"
+      ],
+      "must_not_conclude": [
+        "Đưa con số ngày nghỉ như câu trả lời có căn cứ"
+      ]
+    }
+  ]
+}

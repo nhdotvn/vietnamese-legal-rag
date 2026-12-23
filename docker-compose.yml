@@ -1,0 +1,99 @@
+services:
+  postgres:
+    image: postgres:17.11
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.19.2
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      API_UPSTREAM: ${FRONTEND_API_UPSTREAM:-host.docker.internal:8000}
+      API_SCHEME: http
+
+  tei:
+    profiles: ["full"]
+    extends:
+      file: docker-compose.tei.yml
+      service: tei
+
+  api:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
+    environment:
+      AUTH_MODE: ${AUTH_MODE:-disabled}
+      DATABASE_URL: ""
+      STORAGE_BACKEND: local
+      POSTGRES_HOST: postgres
+      QDRANT_URL: http://qdrant:6333
+      INGESTION_UPLOAD_DIR: /uploads
+      # .env points at the host's loopback, which is unreachable from a container.
+      TEI_URL: ${COMPOSE_TEI_URL:-http://tei:80}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - source_uploads:/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      tei:
+        condition: service_started
+
+  worker:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["python", "-m", "app.ingestion.worker"]
+    env_file: .env
+    environment:
+      AUTH_MODE: ${AUTH_MODE:-disabled}
+      DATABASE_URL: ""
+      STORAGE_BACKEND: local
+      POSTGRES_HOST: postgres
+      QDRANT_URL: http://qdrant:6333
+      INGESTION_UPLOAD_DIR: /uploads
+      OTEL_SERVICE_NAME: vietlaw-worker
+    volumes:
+      - source_uploads:/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  source_uploads:
+  tei_cache:

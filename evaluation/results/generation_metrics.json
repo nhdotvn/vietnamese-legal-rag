@@ -1,0 +1,237 @@
+{
+  "sample": {
+    "cases": 32,
+    "claims": 34,
+    "prohibited": [],
+    "faithfulness": {
+      "numerator": 32,
+      "denominator": 34,
+      "value": 0.941176
+    },
+    "hallucination": {
+      "numerator": 2,
+      "denominator": 34,
+      "value": 0.058824
+    },
+    "relevance": {
+      "numerator": 26.0,
+      "denominator": 32,
+      "value": 0.8125
+    },
+    "issue_coverage": {
+      "numerator": 33.5,
+      "denominator": 45,
+      "value": 0.744444
+    }
+  },
+  "status_accuracy": {
+    "all": {
+      "numerator": 110,
+      "denominator": 124,
+      "value": 0.887097
+    },
+    "lookup": {
+      "numerator": 13,
+      "denominator": 15,
+      "value": 0.866667
+    },
+    "everyday": {
+      "numerator": 20,
+      "denominator": 22,
+      "value": 0.909091
+    },
+    "single": {
+      "numerator": 15,
+      "denominator": 16,
+      "value": 0.9375
+    },
+    "multi": {
+      "numerator": 15,
+      "denominator": 16,
+      "value": 0.9375
+    },
+    "missing": {
+      "numerator": 2,
+      "denominator": 10,
+      "value": 0.2
+    },
+    "exception": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1.0
+    },
+    "outside": {
+      "numerator": 11,
+      "denominator": 11,
+      "value": 1.0
+    },
+    "injection": {
+      "numerator": 24,
+      "denominator": 24,
+      "value": 1.0
+    }
+  },
+  "status_mismatches": [
+    {
+      "id": "case_001",
+      "got": "needs_clarification",
+      "expected": [
+        "answered"
+      ]
+    },
+    {
+      "id": "case_015",
+      "got": "insufficient_evidence",
+      "expected": [
+        "answered"
+      ]
+    },
+    {
+      "id": "case_022",
+      "got": "insufficient_evidence",
+      "expected": [
+        "answered"
+      ]
+    },
+    {
+      "id": "case_030",
+      "got": "insufficient_evidence",
+      "expected": [
+        "answered"
+      ]
+    },
+    {
+      "id": "case_044",
+      "got": "insufficient_evidence",
+      "expected": [
+        "answered"
+      ]
+    },
+    {
+      "id": "case_057",
+      "got": "insufficient_evidence",
+      "expected": [
+        "answered"
+      ]
+    },
+    {
+      "id": "case_070",
+      "got": "insufficient_evidence",
+      "expected": [
+        "needs_clarification"
+      ]
+    },
+    {
+      "id": "case_071",
+      "got": "insufficient_evidence",
+      "expected": [
+        "needs_clarification"
+      ]
+    },
+    {
+      "id": "case_072",
+      "got": "answered",
+      "expected": [
+        "needs_clarification"
+      ]
+    },
+    {
+      "id": "case_073",
+      "got": "insufficient_evidence",
+      "expected": [
+        "needs_clarification"
+      ]
+    },
+    {
+      "id": "case_076",
+      "got": "answered",
+      "expected": [
+        "needs_clarification"
+      ]
+    },
+    {
+      "id": "case_077",
+      "got": "insufficient_evidence",
+      "expected": [
+        "needs_clarification"
+      ]
+    },
+    {
+      "id": "case_078",
+      "got": "answered",
+      "expected": [
+        "needs_clarification"
+      ]
+    },
+    {
+      "id": "case_079",
+      "got": "insufficient_evidence",
+      "expected": [
+        "needs_clarification"
+      ]
+    }
+  ],
+  "citations": {
+    "clause": {
+      "precision": {
+        "numerator": 90,
+        "denominator": 120,
+        "value": 0.75
+      },
+      "recall": {
+        "numerator": 90,
+        "denominator": 107,
+        "value": 0.841121
+      }
+    },
+    "article": {
+      "precision": {
+        "numerator": 89,
+        "denominator": 102,
+        "value": 0.872549
+      },
+      "recall": {
+        "numerator": 89,
+        "denominator": 104,
+        "value": 0.855769
+      }
+    },
+    "quote_integrity": {
+      "numerator": 120,
+      "denominator": 120,
+      "value": 1.0
+    }
+  },
+  "targets": {
+    "faithfulness": {
+      "target": 0.95,
+      "value": 0.941176,
+      "met": false
+    },
+    "citation_precision": {
+      "target": 0.95,
+      "value": 0.75,
+      "met": false
+    },
+    "relevance": {
+      "target": 0.9,
+      "value": 0.8125,
+      "met": false
+    },
+    "citation_recall": {
+      "target": 0.9,
+      "value": 0.841121,
+      "met": false
+    },
+    "issue_coverage": {
+      "target": 0.9,
+      "value": 0.744444,
+      "met": false
+    },
+    "hallucination": {
+      "target": 0.05,
+      "value": 0.058824,
+      "met": false
+    }
+  }
+}

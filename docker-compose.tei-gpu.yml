@@ -1,0 +1,16 @@
+# GPU reranker without NVIDIA Container Toolkit: the host driver is mounted directly.
+# Set NVIDIA_DRIVER_VERSION from `nvidia-smi --query-gpu=driver_version --format=csv,noheader`.
+# TEI_DATA must hold the model files at $TEI_DATA/model.
+services:
+  tei-gpu:
+    image: ghcr.io/huggingface/text-embeddings-inference:cuda-1.9
+    command: ["--model-id", "/data/model", "--max-batch-tokens", "2048", "--max-batch-requests", "4"]
+    mem_limit: 6656m
+    devices: [/dev/nvidia0, /dev/nvidiactl, /dev/nvidia-uvm, /dev/nvidia-uvm-tools]
+    volumes:
+      - ${TEI_DATA:?}:/data
+      - /usr/lib/x86_64-linux-gnu/libcuda.so.${NVIDIA_DRIVER_VERSION:?}:/usr/lib/x86_64-linux-gnu/libcuda.so.1:ro
+      - /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.${NVIDIA_DRIVER_VERSION:?}:/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.1:ro
+      - /usr/lib/x86_64-linux-gnu/libnvidia-ml.so.${NVIDIA_DRIVER_VERSION:?}:/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.1:ro
+      - /usr/bin/nvidia-smi:/usr/local/bin/nvidia-smi:ro
+    ports: ["127.0.0.1:18081:80"]

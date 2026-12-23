@@ -1,0 +1,87 @@
+# Environment and secrets
+.env
+.env.*
+.env_*
+!.env.example
+!.env_example
+**/.env
+**/.env.*
+**/.env_*
+!**/.env.example
+!**/.env_example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets.*
+credentials.*
+
+# Python
+.venv/
+venv/
+env/
+**/.venv/
+**/venv/
+**/env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Frontend
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Database & local volume data
+postgres_data/
+qdrant_data/
+*.dump
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# Local legal corpus and generated data
+data/raw/
+data/processed/
+data/backups/
+evaluation/runs/
+
+# Logs
+*.log
+
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+backend/data/uploads/
+backend/data/
+frontend/test-results/
+frontend/playwright-report/
+.tmp/
+.infra-state/
+gha-creds-*.json
+
